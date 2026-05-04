@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --neon-violet: rgba(139, 92, 246, 0.5);
+  --neon-cyan: rgba(34, 211, 238, 0.5);
+  --neon-emerald: rgba(52, 211, 153, 0.5);
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0f] text-white antialiased;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl
+           ring-1 ring-white/10 shadow-[0_0_60px_-15px_var(--neon-violet)];
+  }
+
+  .ghost-input {
+    @apply w-full bg-transparent border-b-2 border-white/20 py-2 text-white
+           placeholder:text-white/20 outline-none transition-colors duration-200
+           hover:border-white/40 focus:border-violet-500;
+  }
+
+  .neon-btn {
+    @apply rounded-xl font-semibold text-sm transition-all duration-200
+           ring-2 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+}

@@ -1,0 +1,11 @@
+[workspace]
+members = [
+    "contracts/rbac",
+    "contracts/pool",
+    "contracts/stxlm",
+    "contracts/strategy-router",
+]
+resolver = "2"
+
+[workspace.dependencies]
+soroban-sdk = { version = "21.0.0", features = ["testutils"] }
